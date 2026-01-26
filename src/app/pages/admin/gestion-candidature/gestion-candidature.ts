@@ -1,10 +1,10 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CandidatureService } from '../../../core/services/candidature-service';
 import { Candidature, StatutCandidature } from '../../../core/models/candidature';
-import { Navbar } from '../../navbar/navbar';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { Navbar } from '../../../core/layout/navbar/navbar';
 
 @Component({
   selector: 'app-gestion-candidature',
@@ -20,14 +20,17 @@ export class GestionCandidature implements OnInit {
   selectedStatut = 'TOUS';
   search = '';
 
-  ngOnInit(): void {
-    this.loadCandidatures();
+  async ngOnInit() {
+      await this.loadCandidatures();
   }
 
-  loadCandidatures() {
-    this.candidatureService.getAllCandidatures().subscribe(data => {
-      this.candidatures = data;
-    });
+  async loadCandidatures() {
+    this.candidatureService.setLoading(true);
+    try{
+      this.candidatures = await this.candidatureService.getAllCandidatures();
+    }finally{
+      this.candidatureService.setLoading(false);
+    }
   }
 
   onSearchChange() {

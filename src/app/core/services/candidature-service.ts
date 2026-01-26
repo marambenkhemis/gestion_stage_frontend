@@ -1,39 +1,44 @@
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { HttpClient, HttpParams } from '@angular/common/http';
+import { BehaviorSubject, firstValueFrom } from 'rxjs';
 import { Candidature, CandidatureRequest } from '../models/candidature';
-import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CandidatureService {
-  private readonly api = `${environment.apiUrl}/candidatures`;
-  private readonly http = inject(HttpClient);
+  private api = `${environment.apiUrl}/candidatures`;
+  private http = inject(HttpClient);
+  private loading = new BehaviorSubject<boolean>(false);
+  loading$ = this.loading.asObservable();
 
-  createCandidature(data: CandidatureRequest): Observable<Candidature> {
-    return this.http.post<Candidature>(`${this.api}`, data);
+  setLoading(value: boolean) {
+    this.loading.next(value);
   }
 
-  getMesCandidatures(): Observable<Candidature[]> {
-    return this.http.get<Candidature[]>(`${this.api}/me`);
+  createCandidature(data: CandidatureRequest): Promise<Candidature> {
+    return firstValueFrom(this.http.post<Candidature>(this.api, data));
   }
 
-  getAllCandidatures(): Observable<Candidature[]>{
-    return this.http.get<Candidature[]>(this.api);
+  getMesCandidatures(): Promise<Candidature[]> {
+    return firstValueFrom(this.http.get<Candidature[]>(`${this.api}/me`));
   }
 
-  getCandidatureById(id: number): Observable<Candidature> {
-    return this.http.get<Candidature>(`${this.api}/${id}`);
+  getAllCandidatures(): Promise<Candidature[]> {
+    return firstValueFrom(this.http.get<Candidature[]>(this.api));
   }
 
-  validerCandidature(id: number): Observable<Candidature> {
-    return this.http.put<Candidature>(`${this.api}/valider/${id}`, {});
+  getCandidatureById(id: number): Promise<Candidature> {
+    return firstValueFrom(this.http.get<Candidature>(`${this.api}/${id}`));
   }
 
-  refuserCandidature(id: number, commentaire: string): Observable<Candidature> {
+  validerCandidature(id: number): Promise<Candidature> {
+    return firstValueFrom(this.http.put<Candidature>(`${this.api}/valider/${id}`, {}));
+  }
+
+  refuserCandidature(id: number, commentaire: string): Promise<Candidature> {
     const params = new HttpParams().set('commentaire', commentaire);
-    return this.http.put<Candidature>(`${this.api}/refuser/${id}`, {}, { params });
+    return firstValueFrom(this.http.put<Candidature>(`${this.api}/refuser/${id}`, {}, { params }));
   }
-
 }

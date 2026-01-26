@@ -4,7 +4,8 @@ import { Candidature, StatutCandidature } from '../../../core/models/candidature
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
-import { Navbar } from '../../navbar/navbar';
+import { toast } from 'ngx-sonner';
+import { Navbar } from '../../../core/layout/navbar/navbar';
 
 @Component({
   selector: 'app-detail-candidature',
@@ -20,28 +21,33 @@ export class DetailCandidature implements OnInit {
   candidature: Candidature | null = null;
   showRejet = false;
   commentaireRejet = '';
+  toast=toast;
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.loadCandidature(id);
   }
 
-  loadCandidature(id: number) {
-    this.candidatureService.getCandidatureById(id).subscribe(
-      data => this.candidature = data
-    )
+  async loadCandidature(id: number) {
+    this.candidatureService.setLoading(true);
+    try{
+      this.candidature=await this.candidatureService.getCandidatureById(id);
+    }finally{
+      this.candidatureService.setLoading(false);
+    }
   }
 
-  validerCandidature() {
-    if (!this.candidature) return;
+  async validerCandidature() {
+
+    this.candidatureService.setLoading(true);
     if (!confirm('Êtes-vous sûr de vouloir accepter cette candidature?')) return;
-    this.candidatureService.validerCandidature(this.candidature.id!).subscribe(
-      data => {
-        this.candidature = data;
-        alert('Candidature acceptée avec succès');
-        this.router.navigate(['/admin/candidatures']);
-      }
-    )
+    try{
+      this.candidature=await this.candidatureService.validerCandidature(this.candidature!.id!);
+      this.toast.success('Candidature acceptée avec succès');
+      await this.router.navigate(['/admin/candidatures']);
+    }finally{ 
+      this.candidatureService.setLoading(false);
+    }
   }
 
   openRejet() {
@@ -53,20 +59,21 @@ export class DetailCandidature implements OnInit {
     this.commentaireRejet = '';
   }
 
-  refuserCandidature() {
-    if (!this.candidature) return;
+  async refuserCandidature() {
+
+    this.candidatureService.setLoading(true);
     if (!this.commentaireRejet.trim()) {
-      alert('Veuillez saisir un commentaire');
+      this.toast.error('Veuillez saisir un commentaire');
       return;
     }
-    this.candidatureService.refuserCandidature(this.candidature.id!,this.commentaireRejet).subscribe(
-      data => {
-        this.candidature = data;
-        this.closeRejet();
-        alert('Candidature refusée.');
-        this.router.navigate(['/admin/candidatures']);
-      }
-    )
+    try {
+      this.candidature = await this.candidatureService.refuserCandidature(this.candidature!.id!, this.commentaireRejet);
+      this.closeRejet();
+      this.toast.success('Candidature refusée.');
+      await this.router.navigate(['/admin/candidatures']);
+    }finally{
+      this.candidatureService.setLoading(false);
+    }
   }
 
   getStatutClass(statut: StatutCandidature): string {

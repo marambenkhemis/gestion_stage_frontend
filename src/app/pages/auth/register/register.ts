@@ -41,7 +41,7 @@ export class Register implements OnInit {
 
     try {
       await this.authService.register(data);
-      this.router.navigate(['/login']);
+      await this.router.navigate(['/login']);
     } finally {
       this.authService.setLoading(false);
     }

@@ -1,30 +1,35 @@
-
 <div class="login-container">
     <div class="login-card">
         <h2>Connexion</h2>
         <p class="small">Gestion de Stage</p>
         <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
             <div class="form-group">
-                <label>Email</label><input type="email" formControlName="email" placeholder="example@gmail.com" class="form-control" />
+                <label>Email</label><input type="email" formControlName="email" placeholder="example@gmail.com"
+                    class="form-control" />
             </div>
 
             @if(email?.errors?.['required'] && email?.dirty){
-                <div class="alert alert-danger">L'email est requis.</div>
+            <div class="alert alert-danger">L'email est requis.</div>
             }
             <div class="form-group">
-                <label>Mot de passe</label><input type="password" formControlName="password" placeholder="••••••••" class="form-control" />
+                <label>Mot de passe</label><input type="password" formControlName="password" placeholder="••••••••"
+                    class="form-control" />
             </div>
 
             @if(password?.errors?.['required'] && password?.dirty){
-                <div class="alert alert-danger">Le mot de passe est requis.</div>
+            <div class="alert alert-danger">Le mot de passe est requis.</div>
             }
-            <button type="submit" class="btn btn-primary" [disabled]="loginForm.invalid">
+            @if(password?.errors?.['minlength'] && password?.dirty){
+            <div class="alert alert-danger">Le mot de passe doit contenir au moins 6 caractères.</div>
+            }
+            <button type="submit" class="btn btn-primary" [disabled]="loginForm.invalid || (authService.loading$ | async)">
                 <span>Se connecter</span>
             </button>
             <p class="register-link">
-                Pas encore de compte ? 
+                Pas encore de compte ?
                 <a routerLink="/register">S'inscrire</a>
             </p>
         </form>
     </div>
+
 </div>

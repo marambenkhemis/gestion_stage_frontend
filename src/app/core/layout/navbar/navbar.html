@@ -1,0 +1,42 @@
+<nav class="navbar">
+  <div class="navbar-container">
+
+    <div class="navbar-left">
+      <span class="logo">GestionStage</span>
+
+      @if(isAuthenticated()){
+      <button class="hamburger" (click)="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="navbar-links" [class.active]="showMenu">
+        @if(isStagiaire()){
+        <li>
+          <a routerLink="/stagiaire/nouvelle-candidature" routerLinkActive="active">
+            Nouvelle candidature
+          </a>
+        </li>
+        <li>
+          <a routerLink="/stagiaire/mes-candidatures" routerLinkActive="active">
+            Mes candidatures
+          </a>
+        </li>
+        }
+      </ul>
+      }
+    </div>
+
+    <div class="navbar-right">
+      @if(!isAuthenticated()){
+      <button class="btn-primary" (click)="login()">Login</button>
+      <button class="btn-primary" (click)="register()">Sign Up</button>
+      }
+      @if(isAuthenticated()){
+      <button class="btn-logout" (click)="logout()">Logout</button>
+      }
+
+    </div>
+
+  </div>
+</nav>

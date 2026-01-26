@@ -3,20 +3,23 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth-service';
 import { Role, UserResponse } from '../../../core/models/user';
+import { toast, NgxSonnerToaster } from 'ngx-sonner';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, AsyncPipe],
   templateUrl: './login.html',
   styleUrls: ['./login.css'],
 })
 export class Login implements OnInit {
-  private authService = inject(AuthService);
+   authService = inject(AuthService);
   private fb = inject(FormBuilder);
   private router = inject(Router);
 
   loginForm!: FormGroup;
   currentUser: UserResponse | null = null;
+  toast = toast;
 
   ngOnInit(): void {
     this.loginForm = this.fb.nonNullable.group({
@@ -35,12 +38,16 @@ export class Login implements OnInit {
       this.authService.setRole(res.role);
 
       if (res.role === Role.ADMIN) {
-        this.router.navigate(['/admin/dashboard']);
+        await this.router.navigate(['/admin/dashboard']);
       } else {
-        this.router.navigate(['/stagiaire/dashboard']);
+        await this.router.navigate(['/stagiaire/dashboard']);
       }
+    } catch (err: any) {
+      this.toast.error('Échec de la connexion. Veuillez vérifier vos identifiants.');
+      return;
+    }
 
-    } finally {
+    finally {
       this.authService.setLoading(false);
     }
   }

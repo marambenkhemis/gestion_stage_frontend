@@ -1,9 +1,9 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { Navbar } from "../../navbar/navbar";
 import { RouterLink } from '@angular/router';
 import { Candidature, StatutCandidature } from '../../../core/models/candidature';
 import { DatePipe } from '@angular/common';
 import { CandidatureService } from '../../../core/services/candidature-service';
+import { Navbar } from '../../../core/layout/navbar/navbar';
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -16,10 +16,14 @@ export class AdminDashboard implements OnInit{
   private readonly candidatureService:CandidatureService=inject(CandidatureService);
   candidaturesRecentes: Candidature[] = [];
 
-  ngOnInit(): void {
-    this.candidatureService.getAllCandidatures().subscribe(
-      data=>this.candidaturesRecentes=data
-    )
+  async ngOnInit() {
+    this.candidatureService.setLoading(true);
+    try{
+      this.candidaturesRecentes=await this.candidatureService.getAllCandidatures();
+    }
+    finally{
+      this.candidatureService.setLoading(false);
+    }
   }
 
   getStatutClass(statut: StatutCandidature): string {
@@ -33,7 +37,7 @@ export class AdminDashboard implements OnInit{
 
   getStatutLabel(statut: StatutCandidature): string {
     switch (statut) {
-      case StatutCandidature.EN_ATTENTE: return 'En_attente';
+      case StatutCandidature.EN_ATTENTE: return 'En attente';
       case StatutCandidature.ACCEPTEE: return 'Acceptée';
       case StatutCandidature.REFUSEE: return 'Refusée';
       default: return statut;

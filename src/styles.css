@@ -1,4 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
+You can add global styles to this file, and also import other style files
 *{
     margin: 0;
     padding: 0;
@@ -68,4 +68,21 @@ body{
     .no-print{
         display: none !important;
     }
+}
+
+
+:root {
+  --primary: #0b3a66;      
+  --primary-hover: #092f52;
+  --accent: #3b82f6;       
+  --bg: #f5f7fb;
+  --text: #1f2937;
+  --muted: #8a8f98;
+  --border: #e5e7eb;
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --text: #e5e7eb;
+  --border: #1e293b;
 }

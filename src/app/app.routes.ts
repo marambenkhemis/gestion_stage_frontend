@@ -9,30 +9,42 @@ import { NouvelleCandidature } from './pages/stagiaire/nouvelle-candidature/nouv
 import { MesCandidatures } from './pages/stagiaire/mes-candidatures/mes-candidatures';
 import { DetailCandidature } from './pages/admin/detail-candidature/detail-candidature';
 import { GestionCandidature } from './pages/admin/gestion-candidature/gestion-candidature';
+import { Home } from './pages/home/home';
+import { MainLayout } from './core/layout/main-layout/main-layout';
 
 export const routes: Routes = [
-    { path: '', redirectTo: '/login', pathMatch: 'full' },
 
-    { path: 'login', component: Login },
-    { path: 'register', component: Register },
+
+        { path: '', redirectTo: '/home', pathMatch: 'full' },
 
     {
-        path: 'stagiaire', canActivate: [authGuard],
-        children: [
-            { path: 'dashboard', component: StagiaireDashboard },
-            { path: 'nouvelle-candidature', component: NouvelleCandidature },
-            { path: 'mes-candidatures', component: MesCandidatures }
+        path: '', component: MainLayout, children: [
+            {
+                path: 'stagiaire', canActivate: [authGuard],
+                children: [
+                    { path: 'dashboard', component: StagiaireDashboard },
+                    { path: 'nouvelle-candidature', component: NouvelleCandidature },
+                    { path: 'mes-candidatures', component: MesCandidatures }
+                ]
+            },
+
+            {
+                path: 'admin', canActivate: [authGuard, roleGuard],
+                children: [
+                    { path: 'dashboard', component: AdminDashboard },
+                    { path: 'candidatures', component: GestionCandidature },
+                    { path: 'candidatures/:id', component: DetailCandidature }
+                ]
+            },
         ]
     },
 
-    {
-        path: 'admin', canActivate: [authGuard, roleGuard],
-        children: [
-            { path: 'dashboard', component: AdminDashboard },
-            { path: 'candidatures', component: GestionCandidature },
-            { path: 'candidatures/:id', component: DetailCandidature }
-        ]
-    },
+    {path: 'home', component: Home},
 
-    { path: '**', redirectTo: '/login' }
+
+
+    {path: 'login', component: Login},
+    {path: 'register', component: Register},
+
+    { path: '**', redirectTo: '/home' }
 ];

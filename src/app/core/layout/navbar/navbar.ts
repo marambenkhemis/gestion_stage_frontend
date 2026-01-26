@@ -1,8 +1,7 @@
 import { Component, inject } from '@angular/core';
-import { AuthService } from '../../core/services/auth-service';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { Role } from '../../core/models/user';
-import { Candidature } from '../../core/models/candidature';
+import { AuthService } from '../../services/auth-service';
+import { Role } from '../../models/user';
 
 @Component({
   selector: 'app-navbar',
@@ -32,9 +31,17 @@ export class Navbar {
     return this.authService.getRole() === Role.STAGIAIRE;
   }
 
+  async login(){
+    await this.router.navigate(['/login']);
+  }
+
+  async register(){
+    await this.router.navigate(['/register']);
+  }
+
   async logout(){
     this.authService.logout();
-    await this.router.navigate(['/login']);
+    await this.router.navigate(['/home']);
   }
 
 }

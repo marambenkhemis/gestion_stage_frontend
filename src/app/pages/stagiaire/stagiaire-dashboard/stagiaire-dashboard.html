@@ -1,9 +1,8 @@
-<app-navbar></app-navbar>
 <div class="dashboard-container">
-    <div class="dashboard-header">
-        <!-- <h1>Bienvenue, {{ (authService.user$| async)?.prenom }}</h1> -->
+    <!-- <div class="dashboard-header">
+        <h1>Bienvenue, {{ (authService.getCurrentUser()| async)?.prenom }}</h1>
         <p>Gérer vos candidatures de stage</p>
-    </div>
+    </div> -->
     <div class="recent-candidatures">
         <h2>Candidatures récentes</h2>
         @if(candidatures.length === 0){
