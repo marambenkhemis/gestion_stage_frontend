@@ -19,7 +19,7 @@ export class AuthService {
     return await firstValueFrom(this.http.post<AuthResponse>(`${this.api}/register`, data));
   }
 
-  async loadUser(): Promise<any> {
+  async getCurrentUser(): Promise<any> {
     return await firstValueFrom(this.http.get(`${this.api}/me`));
   }
 }
