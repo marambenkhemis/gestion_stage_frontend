@@ -1,0 +1,33 @@
+
+<div class="login-container">
+    <div class="login-card">
+        <h2>Connexion</h2>
+        <p class="small">Gestion de Stage</p>
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            @if (errorMessage) {
+              <div class="alert alert-danger">{{ errorMessage }}</div>
+            }
+            <div class="form-group">
+                <label>Email</label><input type="email" formControlName="email" placeholder="example@gmail.com" class="form-control" />
+            </div>
+
+            @if(email?.errors?.['required'] && email?.touched){
+                <div class="alert alert-danger">L'email est requis.</div>
+            }
+            <div class="form-group">
+                <label>Mot de passe</label><input type="password" formControlName="password" placeholder="••••••••" class="form-control" />
+            </div>
+
+            @if(password?.errors?.['required'] && password?.touched){
+                <div class="alert alert-danger">Le mot de passe est requis.</div>
+            }
+            <button type="submit" class="btn btn-primary" [disabled]="loginForm.invalid">
+                <span>Se connecter</span>
+            </button>
+            <p class="register-link">
+                Pas encore de compte ? 
+                <a routerLink="/register">S'inscrire</a>
+            </p>
+        </form>
+    </div>
+</div>

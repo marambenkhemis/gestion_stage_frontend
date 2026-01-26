@@ -1,0 +1,42 @@
+<app-navbar></app-navbar>
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1>Bienvenue, {{ (authService.user$| async)?.prenom }}</h1>
+        <p>Gérer vos candidatures de stage</p>
+    </div>
+    <div class="recent-candidatures">
+        <h2>Candidatures récentes</h2>
+        @if(candidatures.length === 0){
+        <div class="no-data">
+            <p>Vous n'avez pas encore de candidatures.</p>
+            <a routerLink="/stagiaire/nouvelle-candidature" class="btn btn-primary">Créer une candidature</a>
+        </div>
+        }
+        @if( candidatures.length > 0){
+            <div class="candidatures-list">
+                @for(candidature of candidatures.slice(0,2); track candidature.id){
+                    <div class="candidature-item">
+                        <div class="candidature-info">
+                            <h3>{{candidature.domaineStage}}</h3>
+                            <p>{{candidature.etablissement}} - {{candidature.niveau}}</p>
+                            <p class="dates">
+                                Du {{candidature.dateDebut | date:'dd/MM/yyyy'}} 
+                                au {{candidature.dateFin | date:'dd/MM/yyyy'}}
+                            </p>
+                        </div>
+                        <div class="candidature-statuts">
+                            <span [class]="getStatutClass(candidature.statut)">
+                                {{getStatutLabel(candidature.statut)}}
+                            </span>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        @if(candidatures.length > 2){
+            <div class="view-all">
+                <a routerLink="/stagiaire/mes-candidatures">Voir toutes les candidatures →</a>
+            </div>
+        }
+    </div>
+</div>

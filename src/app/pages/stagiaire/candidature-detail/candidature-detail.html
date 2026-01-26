@@ -1,0 +1,41 @@
+<div class="candidatures-card">
+    <div class="card-header">
+        <h3>{{candidature.domaineStage}}</h3>
+        <span [class]="getStatutClass(candidature.statut)">
+            {{getStatutLabel(candidature.statut)}}
+        </span>
+    </div>
+    <div class="card-body">
+        <div class="info-row">
+            <span class="label">Établissement:</span>
+            <span class="value">{{candidature.etablissement}}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Niveau:</span>
+            <span class="value">{{candidature.niveau}}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Domaine:</span>
+            <span class="value">{{candidature.domaine}}</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Période:</span>
+            <span class="value">
+                {{candidature.dateDebut | date: 'dd/MM/yyyy'}} -
+                {{candidature.dateFin | date: 'dd/MM/yyyy'}}
+            </span>
+        </div>
+        @if(candidature.numeroCandidat){
+        <div class="info-row">
+            <span class="label">Numéro:</span>
+            <span class="value numero">{{candidature.numeroCandidat}}</span>
+        </div>
+        }
+        @if(candidature.commentaireAdmin){
+        <div class="commentaire">
+            <strong>Commentaire:</strong>
+            <p>{{candidature.commentaireAdmin}}</p>
+        </div>
+        }
+    </div>
+</div>

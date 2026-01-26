@@ -1,0 +1,136 @@
+.container{
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.page-header{
+    margin-bottom: 30px;
+}
+
+.page-header h1{
+    margin: 0 0 10px 0;
+    color: #333;
+}
+
+.page-header p{
+    margin: 0;
+    color: #666;
+}
+
+.form-card{
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.form-group{
+    margin-bottom: 25px;
+}
+
+.form-group label{
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+}
+
+.form-control{
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+}
+
+.form-control:focus{
+    outline: none;
+    border-color: #667eea;
+}
+
+select.form-control{
+    cursor: pointer;
+}
+
+.form-row{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.alert{
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px
+}
+
+.alert-danger{
+    background: #fee;
+    color: #c33;
+    border: 1px solid #fcc;
+}
+
+.form-actions{
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+.btn{
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary{
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled){
+    background: #5568d3;
+    transform: translateY(-2px);
+}
+
+.btn-secondary{
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover{
+    background: #5a6268;
+}
+
+.btn:disabled{
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.back-link {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width:768px){
+    .form-row{
+        grid-template-columns: 1fr;
+    }
+    .form-card{
+        padding: 20px;
+    }
+}
