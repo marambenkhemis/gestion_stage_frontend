@@ -13,10 +13,10 @@ export class AuthService {
   private http: HttpClient = inject(HttpClient);
   private TOKEN_KEY = 'token';
   private ROLE_KEY = 'role';
-  private loading= new BehaviorSubject<boolean>(false);
-  loading$=this.loading.asObservable();
+  private loading = new BehaviorSubject<boolean>(false);
+  loading$ = this.loading.asObservable();
 
-  setLoading(value: boolean){
+  setLoading(value: boolean) {
     this.loading.next(value);
   }
 

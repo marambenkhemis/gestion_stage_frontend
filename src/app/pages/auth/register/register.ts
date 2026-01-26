@@ -29,7 +29,7 @@ export class Register implements OnInit {
   }
 
   async onSubmit() {
-    if (this.registerForm.invalid) return;
+    this.authService.setLoading(true);
 
     const { password, confirmPassword } = this.registerForm.value;
     if (password !== confirmPassword) {
@@ -42,12 +42,8 @@ export class Register implements OnInit {
     try {
       await this.authService.register(data);
       this.router.navigate(['/login']);
-    } catch (err: any) {
-      if (err.status === 400) {
-        this.errorMessage = 'Email déjà utilisé ou données invalides.';
-      } else {
-        this.errorMessage = 'Erreur serveur, veuillez réessayer plus tard.';
-      }
+    } finally {
+      this.authService.setLoading(false);
     }
   }
 }

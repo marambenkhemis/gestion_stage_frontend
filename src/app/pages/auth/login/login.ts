@@ -1,8 +1,8 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AuthService } from '../../../core/services/auth-service';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { Role } from '../../../core/models/user';
+import { AuthService } from '../../../core/services/auth-service';
+import { Role, UserResponse } from '../../../core/models/user';
 
 @Component({
   selector: 'app-login',
@@ -11,12 +11,12 @@ import { Role } from '../../../core/models/user';
   styleUrls: ['./login.css'],
 })
 export class Login implements OnInit {
-  private  authService = inject(AuthService);
-  private  router = inject(Router);
-  private  fb = inject(FormBuilder);
-  
+  private authService = inject(AuthService);
+  private fb = inject(FormBuilder);
+  private router = inject(Router);
+
   loginForm!: FormGroup;
-  errorMessage = '';
+  currentUser: UserResponse | null = null;
 
   ngOnInit(): void {
     this.loginForm = this.fb.nonNullable.group({
@@ -26,23 +26,22 @@ export class Login implements OnInit {
   }
 
   async onSubmit() {
+
+    this.authService.setLoading(true);
+
     try {
-      const data = await this.authService.login(this.loginForm.value);
+      const res = await this.authService.login(this.loginForm.value);
+      this.authService.setToken(res.token);
+      this.authService.setRole(res.role);
 
-      localStorage.setItem('token', data.token);
-      localStorage.setItem('role', data.role);
-
-      if (data.role === Role.ADMIN) {
+      if (res.role === Role.ADMIN) {
         this.router.navigate(['/admin/dashboard']);
       } else {
         this.router.navigate(['/stagiaire/dashboard']);
       }
-    } catch (err: any) {
-      if (err.status === 401) {
-        this.errorMessage = 'Email ou mot de passe incorrects';
-      } else {
-        this.errorMessage = 'Erreur serveur, veuillez réessayer plus tard.';
-      }
+
+    } finally {
+      this.authService.setLoading(false);
     }
   }
 

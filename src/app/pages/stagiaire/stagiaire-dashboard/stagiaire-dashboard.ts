@@ -22,9 +22,9 @@ export class StagiaireDashboard implements OnInit {
   errorMessage = '';
 
   ngOnInit() {
-    if (this.authService.isAuthenticated()) {
-      this.authService.loadUser().subscribe();
-    }
+    // if (this.authService.isAuthenticated()) {
+    //   this.authService.loadUser().subscribe();
+    // }
     this.loadCandidatures();
   }
 

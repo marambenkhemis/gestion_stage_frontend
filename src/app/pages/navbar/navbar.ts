@@ -12,7 +12,8 @@ import { Candidature } from '../../core/models/candidature';
 })
 export class Navbar {
 
-  private readonly authService = inject(AuthService);
+  private authService = inject(AuthService);
+  private router = inject(Router);
   showMenu = false;
 
   toggleMenu() {
@@ -31,8 +32,9 @@ export class Navbar {
     return this.authService.getRole() === Role.STAGIAIRE;
   }
 
-  logout(){
+  async logout(){
     this.authService.logout();
+    await this.router.navigate(['/login']);
   }
 
 }
