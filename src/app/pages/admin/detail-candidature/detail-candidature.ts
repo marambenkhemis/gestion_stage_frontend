@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { CandidatureService } from '../../../core/services/candidature-service';
 import { Candidature, StatutCandidature } from '../../../core/models/candidature';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -18,7 +18,7 @@ export class DetailCandidature implements OnInit {
   private  candidatureService = inject(CandidatureService);
   private  route = inject(ActivatedRoute);
   private  router = inject(Router);
-  candidature: Candidature | null = null;
+  candidature=signal<Candidature | null>(null);
   showRejet = false;
   commentaireRejet = '';
   toast = toast;
@@ -31,7 +31,8 @@ export class DetailCandidature implements OnInit {
   async loadCandidature(id: number) {
     this.candidatureService.setLoading(true);
     try {
-      this.candidature = await this.candidatureService.getCandidatureById(id);
+      const data = await this.candidatureService.getCandidatureById(id);
+      this.candidature.set(data);
     } finally {
       this.candidatureService.setLoading(false);
     }
@@ -42,7 +43,8 @@ export class DetailCandidature implements OnInit {
 
     this.candidatureService.setLoading(true);
     try {
-      this.candidature = await this.candidatureService.validerCandidature(this.candidature!.id!);
+      const data = await  this.candidatureService.validerCandidature(this.candidature()!.id!)
+      this.candidature.set(data);
       this.toast.success('Candidature acceptée avec succès');
       await this.router.navigate(['/admin/candidatures']);
     } finally {
@@ -68,7 +70,8 @@ export class DetailCandidature implements OnInit {
     this.candidatureService.setLoading(true);
 
     try {
-      this.candidature = await this.candidatureService.refuserCandidature(this.candidature!.id!, this.commentaireRejet);
+      const data = await this.candidatureService.refuserCandidature(this.candidature()!.id!, this.commentaireRejet);
+      this.candidature.set(data);
       this.closeRejet();
       this.toast.success('Candidature refusée.');
       await this.router.navigate(['/admin/candidatures']);
@@ -96,7 +99,7 @@ export class DetailCandidature implements OnInit {
   }
 
   isEnAttente() {
-    return this.candidature?.statut === StatutCandidature.EN_ATTENTE;
+    return this.candidature()?.statut === StatutCandidature.EN_ATTENTE;
   }
 
 }

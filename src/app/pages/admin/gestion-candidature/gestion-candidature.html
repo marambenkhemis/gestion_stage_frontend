@@ -3,7 +3,7 @@
         <h1>Gestion des Candidatures</h1>
         <a routerLink="/admin/dashboard" class="back-link">← Retour</a>
         <div class="filters">
-            <input type="text" [ngModel]="search()" (ngModelChange)="search.set($event)" placeholder="🔍 Rechercher..." class="search-input" />
+            <input type="text" [ngModel]="search()" (ngModelChange)="search.set($event)" placeholder=" Rechercher..." class="search-input" />
             <select [ngModel]="selectedStatut()" (ngModelChange)="selectedStatut.set($event)" class="filter-select">
                 <option value="TOUS">Tous</option>
                 <option value="EN_ATTENTE">En attente</option>
