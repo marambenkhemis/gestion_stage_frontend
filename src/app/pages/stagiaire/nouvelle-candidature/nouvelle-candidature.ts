@@ -13,11 +13,10 @@ import { toast } from 'ngx-sonner';
 })
 export class NouvelleCandidature implements OnInit {
 
-  private readonly candidatureService = inject(CandidatureService);
-  private readonly router = inject(Router);
-  private readonly fb = inject(FormBuilder);
+  private  candidatureService = inject(CandidatureService);
+  private  router = inject(Router);
+  private  fb = inject(FormBuilder);
   candidatureForm!: FormGroup;
-  errorMessage = '';
   niveaux = ['Licence', 'Master 1', 'Master 2', 'Ingénieur', 'Doctorat'];
   domaines = ['Informatique', 'Gestion', 'Marketing', 'Finance', 'Ressources Humaines', 'Autre'];
   toast = toast;
@@ -44,4 +43,11 @@ export class NouvelleCandidature implements OnInit {
       this.candidatureService.setLoading(false);
     }
   }
+
+  get etablissement() { return this.candidatureForm.get('etablissement'); }
+  get niveau() { return this.candidatureForm.get('niveau'); }
+  get domaine() { return this.candidatureForm.get('domaine'); }
+  get domaineStage() { return this.candidatureForm.get('domaineStage'); }
+  get dateDebut() { return this.candidatureForm.get('dateDebut'); }
+  get dateFin() {return this.candidatureForm.get('dateFin');}
 }

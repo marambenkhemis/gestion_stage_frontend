@@ -1,56 +1,61 @@
+<div class="dashboard">
 
-<div class="dashboard-container">
-    <div class="dashboard-header">
-        <h1>Tableau de bord Administrateur</h1>
+    <header class="dashboard-header">
+        <h1>Admin Dashboard</h1>
         <p>Gérer les candidatures et évaluer les stagiaires</p>
-    </div>
+    </header>
 
-    <div class="quick-actions">
-
-        <div class="recent-section">
-            <div class="section-header">
-                <h2>Candidatures récentes</h2>
-                <a routerLink="/admin/candidatures" class="link-all">Voir tout →</a>
-            </div>
-
-            @if(candidaturesRecentes.length>0){
-            <div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Candidat</th>
-                            <th>Domaine</th>
-                            <th>Établissement</th>
-                            <th>Date</th>
-                            <th>Statut</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @for(candidature of candidaturesRecentes.slice(0,2); track candidature.id){
-                        <tr>
-                            <td>
-                                <div class="candidat-info">
-                                    <strong>{{candidature.user?.prenom}} {{candidature.user?.nom}}</strong>
-                                    <small>{{candidature.user?.email}}</small>
-                                </div>
-                            </td>
-                            <td>{{candidature.domaineStage}}</td>
-                            <td>{{candidature.etablissement}}</td>
-                            <td>{{candidature.dateCreation | date:'dd/MM/yyyy'}}</td>
-                            <td>
-                                <span [class]="getStatutClass(candidature.statut)">
-                                    {{getStatutLabel(candidature.statut)}}
-                                </span>
-                            </td>
-                            <td>
-                                <a [routerLink]="['/admin/candidatures',candidature.id]" class="btn-view">Voir</a>
-                            </td>
-                        </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-            }
+    <section class="card">
+        <div class="card-header">
+            <h2>Candidatures récentes</h2>
+            <a routerLink="/admin/candidatures" class="link-all">Voir tout</a>
         </div>
-    </div>
+
+        @if(candidaturesRecentes.length > 0){
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Candidat</th>
+                        <th>Domaine</th>
+                        <th>Établissement</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for(candidature of candidaturesRecentes.slice(0,2); track candidature.id){
+                    <tr>
+                        <td>
+                            <div class="candidate">
+                                <strong>{{candidature.user?.prenom}} {{candidature.user?.nom}}</strong>
+                                <span>{{candidature.user?.email}}</span>
+                            </div>
+                        </td>
+
+                        <td>{{candidature.domaineStage}}</td>
+                        <td>{{candidature.etablissement}}</td>
+                        <td>{{candidature.dateCreation | date:'dd/MM/yyyy'}}</td>
+
+                        <td>
+                            <span [class]="getStatutClass(candidature.statut)">
+                                {{ getStatutLabel(candidature.statut) }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <a [routerLink]="['/admin/candidatures', candidature.id]" class="btn-view">
+                                Voir
+                            </a>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+    </section>
+
+</div>

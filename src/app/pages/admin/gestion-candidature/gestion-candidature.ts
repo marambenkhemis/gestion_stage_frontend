@@ -8,7 +8,7 @@ import { Navbar } from '../../../core/layout/navbar/navbar';
 
 @Component({
   selector: 'app-gestion-candidature',
-  imports: [Navbar, DatePipe, RouterLink, FormsModule],
+  imports: [DatePipe, RouterLink, FormsModule],
   templateUrl: './gestion-candidature.html',
   styleUrl: './gestion-candidature.css',
 })

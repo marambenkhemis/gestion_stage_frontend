@@ -13,12 +13,10 @@ import { Home } from './pages/home/home';
 import { MainLayout } from './core/layout/main-layout/main-layout';
 
 export const routes: Routes = [
-
-
-        { path: '', redirectTo: '/home', pathMatch: 'full' },
-
+    { path: '', redirectTo: '/home', pathMatch: 'full' },
     {
         path: '', component: MainLayout, children: [
+            { path: 'home', component: Home },
             {
                 path: 'stagiaire', canActivate: [authGuard],
                 children: [
@@ -27,7 +25,6 @@ export const routes: Routes = [
                     { path: 'mes-candidatures', component: MesCandidatures }
                 ]
             },
-
             {
                 path: 'admin', canActivate: [authGuard, roleGuard],
                 children: [
@@ -38,13 +35,7 @@ export const routes: Routes = [
             },
         ]
     },
-
-    {path: 'home', component: Home},
-
-
-
-    {path: 'login', component: Login},
-    {path: 'register', component: Register},
-
+    { path: 'login', component: Login },
+    { path: 'register', component: Register },
     { path: '**', redirectTo: '/home' }
 ];

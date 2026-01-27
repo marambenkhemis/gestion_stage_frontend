@@ -9,7 +9,7 @@ import { Navbar } from '../../../core/layout/navbar/navbar';
 
 @Component({
   selector: 'app-detail-candidature',
-  imports: [FormsModule,DatePipe,Navbar,RouterLink],
+  imports: [FormsModule, DatePipe, RouterLink],
   templateUrl: './detail-candidature.html',
   styleUrl: './detail-candidature.css',
 })
@@ -21,7 +21,7 @@ export class DetailCandidature implements OnInit {
   candidature: Candidature | null = null;
   showRejet = false;
   commentaireRejet = '';
-  toast=toast;
+  toast = toast;
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
@@ -30,22 +30,22 @@ export class DetailCandidature implements OnInit {
 
   async loadCandidature(id: number) {
     this.candidatureService.setLoading(true);
-    try{
-      this.candidature=await this.candidatureService.getCandidatureById(id);
-    }finally{
+    try {
+      this.candidature = await this.candidatureService.getCandidatureById(id);
+    } finally {
       this.candidatureService.setLoading(false);
     }
   }
 
   async validerCandidature() {
+    if (!confirm('Êtes-vous sûr de vouloir accepter cette candidature?')) return;
 
     this.candidatureService.setLoading(true);
-    if (!confirm('Êtes-vous sûr de vouloir accepter cette candidature?')) return;
-    try{
-      this.candidature=await this.candidatureService.validerCandidature(this.candidature!.id!);
+    try {
+      this.candidature = await this.candidatureService.validerCandidature(this.candidature!.id!);
       this.toast.success('Candidature acceptée avec succès');
       await this.router.navigate(['/admin/candidatures']);
-    }finally{ 
+    } finally {
       this.candidatureService.setLoading(false);
     }
   }
@@ -60,18 +60,19 @@ export class DetailCandidature implements OnInit {
   }
 
   async refuserCandidature() {
-
-    this.candidatureService.setLoading(true);
     if (!this.commentaireRejet.trim()) {
       this.toast.error('Veuillez saisir un commentaire');
       return;
     }
+
+    this.candidatureService.setLoading(true);
+
     try {
       this.candidature = await this.candidatureService.refuserCandidature(this.candidature!.id!, this.commentaireRejet);
       this.closeRejet();
       this.toast.success('Candidature refusée.');
       await this.router.navigate(['/admin/candidatures']);
-    }finally{
+    } finally {
       this.candidatureService.setLoading(false);
     }
   }

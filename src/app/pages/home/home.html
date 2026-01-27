@@ -33,3 +33,52 @@
         <p>Centralisez et analysez les demandes de stage facilement.</p>
     </div>
 </section>
+
+<!-- Dashboard Section for logged-in users -->
+<!-- 
+<section class="dashboard-section">
+    <div class="dashboard-header">
+        <h2>Bienvenue, {{ userName }}</h2>
+        <p>Gérer vos candidatures de stage</p>
+    </div>
+
+    <div class="recent-candidatures">
+        <h3>Candidatures récentes</h3>
+        
+        @if(candidatures.length === 0) {
+            <div class="no-data">
+                <p>Vous n'avez pas encore de candidatures.</p>
+                <a routerLink="/stagiaire/nouvelle-candidature" class="btn-primary">Créer une candidature</a>
+            </div>
+        }
+        
+        @if(candidatures.length > 0) {
+            <div class="candidatures-list">
+                @for(candidature of candidatures.slice(0, 2); track candidature.id) {
+                    <div class="candidature-item">
+                        <div class="candidature-info">
+                            <h4>{{ candidature.domaineStage }}</h4>
+                            <p>{{ candidature.etablissement }} - {{ candidature.niveau }}</p>
+                            <p class="dates">
+                                Du {{ candidature.dateDebut | date:'dd/MM/yyyy' }} 
+                                au {{ candidature.dateFin | date:'dd/MM/yyyy' }}
+                            </p>
+                        </div>
+                        <div class="candidature-status">
+                            <span [class]="getStatutClass(candidature.statut)">
+                                {{ getStatutLabel(candidature.statut) }}
+                            </span>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        
+        @if(candidatures.length > 2) {
+            <div class="view-all">
+                <a routerLink="/stagiaire/mes-candidatures">Voir toutes les candidatures →</a>
+            </div>
+        }
+    </div>
+</section>
+-->

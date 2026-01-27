@@ -8,21 +8,25 @@
                     class="form-control" />
             </div>
 
-            @if(email?.errors?.['required'] && email?.dirty){
+            @if(email?.errors?.['required'] &&  email?.dirty){
             <div class="alert alert-danger">L'email est requis.</div>
+            }
+            @if(email?.errors?.['email'] && email?.dirty){
+            <div class="alert alert-danger">L'email n'est pas valide.</div>
             }
             <div class="form-group">
                 <label>Mot de passe</label><input type="password" formControlName="password" placeholder="••••••••"
                     class="form-control" />
             </div>
 
-            @if(password?.errors?.['required'] && password?.dirty){
+            @if(password?.errors?.['required'] &&  password?.dirty){
             <div class="alert alert-danger">Le mot de passe est requis.</div>
             }
-            @if(password?.errors?.['minlength'] && password?.dirty){
+            @if(password?.errors?.['minlength'] &&  password?.dirty){
             <div class="alert alert-danger">Le mot de passe doit contenir au moins 6 caractères.</div>
             }
-            <button type="submit" class="btn btn-primary" [disabled]="loginForm.invalid || (authService.loading$ | async)">
+            <button type="submit" class="btn btn-primary"
+                [disabled]="loginForm.invalid || (authService.loading$ | async)">
                 <span>Se connecter</span>
             </button>
             <p class="register-link">

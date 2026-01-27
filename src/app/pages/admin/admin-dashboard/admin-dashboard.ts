@@ -7,7 +7,7 @@ import { Navbar } from '../../../core/layout/navbar/navbar';
 
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [Navbar, RouterLink,DatePipe],
+  imports: [RouterLink,DatePipe],
   templateUrl: './admin-dashboard.html',
   styleUrl: './admin-dashboard.css',
 })

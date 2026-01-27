@@ -2,6 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { AuthService } from '../../../core/services/auth-service';
 import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { toast } from 'ngx-sonner';
 
 @Component({
   selector: 'app-register',
@@ -10,12 +11,12 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
   styleUrls: ['./register.css'],
 })
 export class Register implements OnInit {
-  private readonly authService = inject(AuthService);
-  private readonly router = inject(Router);
-  private readonly fb = inject(FormBuilder);
+  private  authService = inject(AuthService);
+  private  router = inject(Router);
+  private  fb = inject(FormBuilder);
 
   registerForm!: FormGroup;
-  errorMessage = '';
+  toast=toast;
 
   ngOnInit(): void {
     this.registerForm = this.fb.nonNullable.group({
@@ -33,7 +34,7 @@ export class Register implements OnInit {
 
     const { password, confirmPassword } = this.registerForm.value;
     if (password !== confirmPassword) {
-      this.errorMessage = 'Les mots de passe ne correspondent pas.';
+      this.toast.error('Les mots de passe ne correspondent pas.');
       return;
     }
 
@@ -45,5 +46,24 @@ export class Register implements OnInit {
     } finally {
       this.authService.setLoading(false);
     }
+  }
+
+  get nom(){
+    return this.registerForm.get('nom');
+  }
+  get prenom(){
+    return this.registerForm.get('prenom');
+  }
+  get telephone(){
+    return this.registerForm.get('telephone');
+  }
+  get email(){
+    return this.registerForm.get('email');
+  }
+  get password(){
+    return this.registerForm.get('password');
+  }
+  get confirmPassword(){
+    return this.registerForm.get('confirmPassword');
   }
 }

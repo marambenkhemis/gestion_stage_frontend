@@ -8,16 +8,18 @@
 
     <div class="form-card">
         <form [formGroup]="candidatureForm" (ngSubmit)="onSubmit()">
-            @if(errorMessage){
-            <div class="alert alert-danger">{{errorMessage}}</div>
-            }
+           
 
             <div class="form-group">
                 <label>Établissement</label>
                 <input type="text" class="form-control" formControlName="etablissement"
                     placeholder="Ex: Université de Tunis">
             </div>
-
+            @if(etablissement?.errors?.['required'] && etablissement?.dirty) {
+                <div class="alert alert-danger">
+                    L'établissement est requis.
+                </div>
+            }
             <div class="form-group">
                 <label>Niveau d'études</label>
                 <select formControlName="niveau" class="form-control">
@@ -27,6 +29,11 @@
                     }
                 </select>
             </div>
+            @if(niveau?.errors?.['required'] && niveau?.dirty) {
+                <div class="alert alert-danger">
+                    Le niveau d'études est requis.
+                </div>
+            }
 
             <div class="form-group">
                 <label>Domaine d'études</label>
@@ -37,23 +44,43 @@
                     }
                 </select>
             </div>
+            @if(domaine?.errors?.['required'] && domaine?.dirty) {
+                <div class="alert alert-danger">
+                    Le domaine d'études est requis.
+                </div>
+            }
 
             <div class="form-group">
                 <label>Domaine de stage souhaité</label>
                 <input type="text" class="form-control" formControlName="domaineStage"
                     placeholder="Ex: Développement Web, Data Science, Marketing Digital...">
             </div>
+            @if(domaineStage?.errors?.['required'] && domaineStage?.dirty) {
+                <div class="alert alert-danger">
+                    Le domaine de stage est requis.
+                </div>
+            }
 
             <div class="form-row">
                 <div class="form-group">
                     <label>Date de début</label>
                     <input type="date" class="form-control" formControlName="dateDebut">
                 </div>
+                @if(dateDebut?.errors?.['required'] && dateDebut?.dirty) {
+                    <div class="alert alert-danger">
+                        La date de début est requise.
+                    </div>
+                }
 
                 <div class="form-group">
                     <label>Date de fin</label>
                     <input type="date" class="form-control" formControlName="dateFin">
                 </div>
+                @if(dateFin?.errors?.['required'] && dateFin?.dirty) {
+                    <div class="alert alert-danger">
+                        La date de fin est requise.
+                    </div>
+                }
             </div>
 
             <div class="form-actions">
