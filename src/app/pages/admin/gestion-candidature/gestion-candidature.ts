@@ -1,10 +1,9 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CandidatureService } from '../../../core/services/candidature-service';
 import { Candidature, StatutCandidature } from '../../../core/models/candidature';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { Navbar } from '../../../core/layout/navbar/navbar';
 
 @Component({
   selector: 'app-gestion-candidature',
@@ -15,48 +14,43 @@ import { Navbar } from '../../../core/layout/navbar/navbar';
 export class GestionCandidature implements OnInit {
 
   private readonly candidatureService = inject(CandidatureService);
-  candidatures: Candidature[] = [];
-  filteredCandidatures: Candidature[] = [];
-  selectedStatut = 'TOUS';
-  search = '';
+  candidatures = signal<Candidature[]>([]);
+  selectedStatut = signal('TOUS');
+  search = signal('');
+
+  filteredCandidatures = computed(() => {
+    let filtered = this.candidatures();
+    const searchTerm = this.search().toLowerCase();
+    const statut = this.selectedStatut();
+
+    if (searchTerm) {
+      filtered = filtered.filter(c =>
+        c.user?.nom.toLowerCase().includes(searchTerm) ||
+        c.user?.prenom.toLowerCase().includes(searchTerm) ||
+        c.user?.email.toLowerCase().includes(searchTerm) ||
+        c.domaineStage.toLowerCase().includes(searchTerm) ||
+        c.etablissement.toLowerCase().includes(searchTerm)
+      );
+    }
+
+    if (statut !== 'TOUS') {
+      filtered = filtered.filter(c => c.statut === statut);
+    }
+
+    return filtered;
+  });
 
   async ngOnInit() {
-      await this.loadCandidatures();
+    await this.loadCandidatures();
   }
 
   async loadCandidatures() {
     this.candidatureService.setLoading(true);
-    try{
-      this.candidatures = await this.candidatureService.getAllCandidatures();
-    }finally{
+    try {
+      const data = await this.candidatureService.getAllCandidatures();
+      this.candidatures.set(data);
+    } finally {
       this.candidatureService.setLoading(false);
-    }
-  }
-
-  onSearchChange() {
-    let filtered = this.candidatures;
-    if (this.search) {
-      const search = this.search.toLowerCase();
-      filtered = filtered.filter(c =>
-        c.user?.nom.toLowerCase().includes(search) ||
-        c.user?.prenom.toLowerCase().includes(search) ||
-        c.user?.email.toLowerCase().includes(search) ||
-        c.domaineStage.toLowerCase().includes(search) ||
-        c.etablissement.toLowerCase().includes(search)
-      );
-    }
-    this.filteredCandidatures = filtered;
-  }
-
-  onFilterChange() {
-    if (this.selectedStatut === 'TOUS') {
-      this.filteredCandidatures = [...this.candidatures];
-    }
-    else {
-      this.filteredCandidatures = this.candidatures.filter(
-        c => c.statut === this.selectedStatut
-      )
-
     }
   }
 

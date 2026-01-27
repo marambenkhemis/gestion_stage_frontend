@@ -11,7 +11,7 @@
             <a routerLink="/admin/candidatures" class="link-all">Voir tout</a>
         </div>
 
-        @if(candidaturesRecentes.length > 0){
+        @if(candidaturesRecentes().length > 0){
         <div class="table-wrapper">
             <table>
                 <thead>
@@ -26,7 +26,7 @@
                 </thead>
 
                 <tbody>
-                    @for(candidature of candidaturesRecentes.slice(0,2); track candidature.id){
+                    @for(candidature of candidaturesRecentes().slice(0,2); track candidature.id){
                     <tr>
                         <td>
                             <div class="candidate">

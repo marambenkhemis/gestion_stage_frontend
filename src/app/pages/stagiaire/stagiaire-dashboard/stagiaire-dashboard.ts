@@ -1,11 +1,10 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { User, UserResponse } from '../../../core/models/user';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { UserResponse } from '../../../core/models/user';
 import { AuthService } from '../../../core/services/auth-service';
-import { AsyncPipe, DatePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { Candidature, StatutCandidature } from '../../../core/models/candidature';
 import { CandidatureService } from '../../../core/services/candidature-service';
 import { RouterLink } from '@angular/router';
-import { Navbar } from '../../../core/layout/navbar/navbar';
 
 @Component({
   selector: 'app-stagiaire-dashboard',
@@ -16,9 +15,9 @@ import { Navbar } from '../../../core/layout/navbar/navbar';
 export class StagiaireDashboard implements OnInit {
 
   authService: AuthService = inject(AuthService);
-  candidatureService: CandidatureService = inject(CandidatureService)
+  candidatureService: CandidatureService = inject(CandidatureService);
   currentUser: UserResponse | null = null;
-  candidatures: Candidature[] = [];
+  candidatures = signal<Candidature[]>([]);
   errorMessage = '';
 
   async ngOnInit() {
@@ -30,10 +29,11 @@ export class StagiaireDashboard implements OnInit {
     console.log('Loading candidatures...');
     this.candidatureService.setLoading(true);
     try {
-      this.candidatures = await this.candidatureService.getMesCandidatures();
-    }catch{
+      const data = await this.candidatureService.getMesCandidatures();
+      this.candidatures.set(data);
+    } catch {
       console.error('Erreur lors du chargement des candidatures');
-    } finally{
+    } finally {
       this.candidatureService.setLoading(false);
     }
   }

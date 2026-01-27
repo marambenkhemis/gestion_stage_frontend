@@ -1,27 +1,26 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Candidature, StatutCandidature } from '../../../core/models/candidature';
 import { DatePipe } from '@angular/common';
 import { CandidatureService } from '../../../core/services/candidature-service';
-import { Navbar } from '../../../core/layout/navbar/navbar';
 
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [RouterLink,DatePipe],
+  imports: [RouterLink, DatePipe],
   templateUrl: './admin-dashboard.html',
   styleUrl: './admin-dashboard.css',
 })
-export class AdminDashboard implements OnInit{
+export class AdminDashboard implements OnInit {
 
-  private readonly candidatureService:CandidatureService=inject(CandidatureService);
-  candidaturesRecentes: Candidature[] = [];
+  private readonly candidatureService: CandidatureService = inject(CandidatureService);
+  candidaturesRecentes = signal<Candidature[]>([]);
 
   async ngOnInit() {
     this.candidatureService.setLoading(true);
-    try{
-      this.candidaturesRecentes=await this.candidatureService.getAllCandidatures();
-    }
-    finally{
+    try {
+      const data = await this.candidatureService.getAllCandidatures();
+      this.candidaturesRecentes.set(data);
+    } finally {
       this.candidatureService.setLoading(false);
     }
   }

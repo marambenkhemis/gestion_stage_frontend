@@ -1,7 +1,6 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CandidatureService } from '../../../core/services/candidature-service';
-import { Candidature, StatutCandidature } from '../../../core/models/candidature';
-import { CommonModule, DatePipe } from '@angular/common';
+import { Candidature } from '../../../core/models/candidature';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CandidatureDetail } from '../candidature-detail/candidature-detail';
@@ -15,9 +14,16 @@ import { CandidatureDetail } from '../candidature-detail/candidature-detail';
 export class MesCandidatures implements OnInit {
 
   candidatureService: CandidatureService = inject(CandidatureService);
-  candidatures: Candidature[] = [];
-  filteredCandidatures: Candidature[] = [];
-  searchStatut = 'TOUS';
+  candidatures = signal<Candidature[]>([]);
+  searchStatut = signal('TOUS');
+
+  filteredCandidatures = computed(() => {
+    const statut = this.searchStatut();
+    if (statut === 'TOUS') {
+      return this.candidatures();
+    }
+    return this.candidatures().filter(c => c.statut === statut);
+  });
 
   async ngOnInit() {
     await this.loadCandidatures();
@@ -26,23 +32,10 @@ export class MesCandidatures implements OnInit {
   async loadCandidatures() {
     this.candidatureService.setLoading(true);
     try {
-      this.candidatures = await this.candidatureService.getMesCandidatures();
-      this.filteredCandidatures = await this.candidatureService.getMesCandidatures();
+      const data = await this.candidatureService.getMesCandidatures();
+      this.candidatures.set(data);
     } finally {
       this.candidatureService.setLoading(false);
     }
   }
-
-  onFilter() {
-    if (this.searchStatut === 'TOUS') {
-      this.filteredCandidatures = [...this.candidatures];
-    }
-    else {
-      this.filteredCandidatures = this.candidatures.filter(
-        c => c.statut === this.searchStatut
-      )
-    }
-  }
-
-
 }

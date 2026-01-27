@@ -5,15 +5,15 @@
     </div> -->
     <div class="recent-candidatures">
         <h2>Candidatures récentes</h2>
-        @if(candidatures.length === 0){
+        @if(candidatures().length === 0){
         <div class="no-data">
             <p>Vous n'avez pas encore de candidatures.</p>
             <a routerLink="/stagiaire/nouvelle-candidature" class="btn btn-primary">Créer une candidature</a>
         </div>
         }
-        @if( candidatures.length > 0){
+        @if(candidatures().length > 0){
             <div class="candidatures-list">
-                @for(candidature of candidatures.slice(0,2); track candidature.id){
+                @for(candidature of candidatures().slice(0,2); track candidature.id){
                     <div class="candidature-item">
                         <div class="candidature-info">
                             <h3>{{candidature.domaineStage}}</h3>
@@ -32,7 +32,7 @@
                 }
             </div>
         }
-        @if(candidatures.length > 2){
+        @if(candidatures().length > 2){
             <div class="view-all">
                 <a routerLink="/stagiaire/mes-candidatures">Voir toutes les candidatures →</a>
             </div>
