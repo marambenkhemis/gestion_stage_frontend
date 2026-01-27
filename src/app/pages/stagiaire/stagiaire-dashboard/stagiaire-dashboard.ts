@@ -9,7 +9,7 @@ import { Navbar } from '../../../core/layout/navbar/navbar';
 
 @Component({
   selector: 'app-stagiaire-dashboard',
-  imports: [Navbar, DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink],
   templateUrl: './stagiaire-dashboard.html',
   styleUrl: './stagiaire-dashboard.css',
 })
@@ -22,14 +22,17 @@ export class StagiaireDashboard implements OnInit {
   errorMessage = '';
 
   async ngOnInit() {
+    console.log('StagiaireDashboard initialized');
     await this.loadCandidatures();
   }
 
   async loadCandidatures() {
-
+    console.log('Loading candidatures...');
     this.candidatureService.setLoading(true);
     try {
       this.candidatures = await this.candidatureService.getMesCandidatures();
+    }catch{
+      console.error('Erreur lors du chargement des candidatures');
     } finally{
       this.candidatureService.setLoading(false);
     }
