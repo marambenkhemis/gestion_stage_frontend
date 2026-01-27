@@ -4,20 +4,20 @@ import { Candidature, StatutCandidature } from '../../../core/models/candidature
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
-import { toast } from 'ngx-sonner';
+import { toast, NgxSonnerToaster } from 'ngx-sonner';
 import { Navbar } from '../../../core/layout/navbar/navbar';
 
 @Component({
   selector: 'app-detail-candidature',
-  imports: [FormsModule, DatePipe, RouterLink],
+  imports: [FormsModule, DatePipe, RouterLink, NgxSonnerToaster],
   templateUrl: './detail-candidature.html',
   styleUrl: './detail-candidature.css',
 })
 export class DetailCandidature implements OnInit {
 
-  private readonly candidatureService = inject(CandidatureService);
-  private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
+  private  candidatureService = inject(CandidatureService);
+  private  route = inject(ActivatedRoute);
+  private  router = inject(Router);
   candidature: Candidature | null = null;
   showRejet = false;
   commentaireRejet = '';

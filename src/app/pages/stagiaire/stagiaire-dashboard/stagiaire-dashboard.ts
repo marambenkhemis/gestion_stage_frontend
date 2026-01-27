@@ -5,10 +5,11 @@ import { DatePipe } from '@angular/common';
 import { Candidature, StatutCandidature } from '../../../core/models/candidature';
 import { CandidatureService } from '../../../core/services/candidature-service';
 import { RouterLink } from '@angular/router';
+import { toast, NgxSonnerToaster } from 'ngx-sonner';
 
 @Component({
   selector: 'app-stagiaire-dashboard',
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, NgxSonnerToaster],
   templateUrl: './stagiaire-dashboard.html',
   styleUrl: './stagiaire-dashboard.css',
 })
@@ -26,13 +27,12 @@ export class StagiaireDashboard implements OnInit {
   }
 
   async loadCandidatures() {
-    console.log('Loading candidatures...');
     this.candidatureService.setLoading(true);
     try {
       const data = await this.candidatureService.getMesCandidatures();
       this.candidatures.set(data);
     } catch {
-      console.error('Erreur lors du chargement des candidatures');
+      toast.error('Erreur lors du chargement des candidatures');
     } finally {
       this.candidatureService.setLoading(false);
     }
