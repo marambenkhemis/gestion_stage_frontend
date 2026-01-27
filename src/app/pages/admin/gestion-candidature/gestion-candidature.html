@@ -12,7 +12,10 @@
             </select>
         </div>
     </div>
-    @if(candidatures().length > 0){
+    @if(loading$ | async){
+        <app-loading></app-loading>
+    }
+    @else if(candidatures().length > 0){
     <div class="candidatures-table">
         <table>
             <thead>
@@ -60,5 +63,10 @@
             </tbody>
         </table>
     </div>
+    }
+    @else {
+        <div class="no-data">
+            <p>Aucune candidature trouvée.</p>
+        </div>
     }
 </div>

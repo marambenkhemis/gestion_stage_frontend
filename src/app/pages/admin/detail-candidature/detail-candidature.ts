@@ -3,13 +3,13 @@ import { CandidatureService } from '../../../core/services/candidature-service';
 import { Candidature, StatutCandidature } from '../../../core/models/candidature';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { DatePipe } from '@angular/common';
-import { toast, NgxSonnerToaster } from 'ngx-sonner';
-import { Navbar } from '../../../core/layout/navbar/navbar';
+import { AsyncPipe, DatePipe } from '@angular/common';
+import { toast } from 'ngx-sonner';
+import { Loading } from '../../../shared/loading/loading';
 
 @Component({
   selector: 'app-detail-candidature',
-  imports: [FormsModule, DatePipe, RouterLink, NgxSonnerToaster],
+  imports: [FormsModule, DatePipe, RouterLink, Loading, AsyncPipe],
   templateUrl: './detail-candidature.html',
   styleUrl: './detail-candidature.css',
 })
@@ -21,6 +21,7 @@ export class DetailCandidature implements OnInit {
   candidature=signal<Candidature | null>(null);
   showRejet = false;
   commentaireRejet = '';
+  loading$ = this.candidatureService.loading$;
   toast = toast;
 
   ngOnInit(): void {

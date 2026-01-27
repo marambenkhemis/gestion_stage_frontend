@@ -12,9 +12,14 @@
             </select>
         </div>
     </div>
+    @if(loading$ | async){
+        <app-loading></app-loading>
+    }
+    @else {
     <div class="candidatures-grid">
         @for (c of filteredCandidatures(); track c.id) {
         <app-candidature-detail [candidature]="c"></app-candidature-detail>
         }
     </div>
+    }
 </div>

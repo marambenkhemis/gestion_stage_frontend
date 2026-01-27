@@ -11,7 +11,10 @@
             <a routerLink="/admin/candidatures" class="link-all">Voir tout</a>
         </div>
 
-        @if(candidaturesRecentes().length > 0){
+        @if(loading$ | async){
+            <app-loading></app-loading>
+        }
+        @else if(candidaturesRecentes().length > 0){
         <div class="table-wrapper">
             <table>
                 <thead>

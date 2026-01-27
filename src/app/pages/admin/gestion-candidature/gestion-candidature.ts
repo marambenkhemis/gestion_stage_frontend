@@ -1,13 +1,14 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CandidatureService } from '../../../core/services/candidature-service';
 import { Candidature, StatutCandidature } from '../../../core/models/candidature';
-import { DatePipe } from '@angular/common';
+import { AsyncPipe, DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { Loading } from '../../../shared/loading/loading';
 
 @Component({
   selector: 'app-gestion-candidature',
-  imports: [DatePipe, RouterLink, FormsModule],
+  imports: [DatePipe, RouterLink, FormsModule, Loading, AsyncPipe],
   templateUrl: './gestion-candidature.html',
   styleUrl: './gestion-candidature.css',
 })
@@ -17,6 +18,7 @@ export class GestionCandidature implements OnInit {
   candidatures = signal<Candidature[]>([]);
   selectedStatut = signal('TOUS');
   search = signal('');
+  loading$ = this.candidatureService.loading$;
 
   filteredCandidatures = computed(() => {
     let filtered = this.candidatures();

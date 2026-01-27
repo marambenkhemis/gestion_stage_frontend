@@ -3,12 +3,12 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth-service';
 import { Role, UserResponse } from '../../../core/models/user';
-import { toast, NgxSonnerToaster } from 'ngx-sonner';
+import { toast } from 'ngx-sonner';
 import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, AsyncPipe, NgxSonnerToaster],
+  imports: [ReactiveFormsModule, RouterLink, AsyncPipe],
   templateUrl: './login.html',
   styleUrls: ['./login.css'],
 })

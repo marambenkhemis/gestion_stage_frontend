@@ -4,10 +4,12 @@ import { Candidature } from '../../../core/models/candidature';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CandidatureDetail } from '../candidature-detail/candidature-detail';
+import { Loading } from '../../../shared/loading/loading';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-mes-candidatures',
-  imports: [FormsModule, RouterLink, CandidatureDetail],
+  imports: [FormsModule, RouterLink, CandidatureDetail, Loading, AsyncPipe],
   templateUrl: './mes-candidatures.html',
   styleUrl: './mes-candidatures.css',
 })
@@ -16,6 +18,7 @@ export class MesCandidatures implements OnInit {
   candidatureService: CandidatureService = inject(CandidatureService);
   candidatures = signal<Candidature[]>([]);
   searchStatut = signal('TOUS');
+  loading$ = this.candidatureService.loading$;
 
   filteredCandidatures = computed(() => {
     const statut = this.searchStatut();

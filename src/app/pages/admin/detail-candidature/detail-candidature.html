@@ -1,7 +1,9 @@
-<ngx-sonner-toaster position="top-right" richColors />
 
 <div class="container">
-    @if(candidature()){
+    @if(loading$ | async){
+        <app-loading></app-loading>
+    }
+    @else if(candidature()){
     <div>
         <div class="detail-header">
             <div class="header-left">
