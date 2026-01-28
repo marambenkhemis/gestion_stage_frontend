@@ -23,7 +23,7 @@ export class CandidatureDetail {
 
   getStatutLabel(statut: StatutCandidature): string {
     switch (statut) {
-      case StatutCandidature.EN_ATTENTE: return 'En attente';
+      case StatutCandidature.EN_ATTENTE: return 'En_attente';
       case StatutCandidature.ACCEPTEE: return 'Acceptée';
       case StatutCandidature.REFUSEE: return 'Refusée';
       default: return statut;

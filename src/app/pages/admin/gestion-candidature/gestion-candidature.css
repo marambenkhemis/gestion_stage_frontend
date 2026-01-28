@@ -33,9 +33,9 @@
 }
 
 .filters {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto;
     gap: 16px;
-    flex-wrap: wrap;
     margin-top: 30px;
     margin-bottom: 30px;
 }
@@ -51,8 +51,11 @@
 }
 
 .search-input {
-    flex: 1;
-    min-width: 280px;
+    min-width: 160px;
+}
+
+.filter-select {
+    min-width: 160px;
 }
 
 .search-input:focus,
@@ -189,10 +192,26 @@ tbody tr:hover {
     }
 
     .filters {
-        flex-direction: column;
+        grid-template-columns: 1fr;
     }
 
-    .search-input {
-        min-width: 100%;
+    .filter-select {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 12px;
+    }
+
+    .page-header h1 {
+        font-size: 20px;
+    }
+
+    .search-input,
+    .filter-select {
+        padding: 12px 14px;
+        font-size: 13px;
     }
 }

@@ -98,13 +98,13 @@
   text-decoration: underline;
 }
 
-.alert{
-    padding: 12px;
-    border-radius: 5px;
-    margin-bottom: 20px;
+.form-control.invalid {
+  border-color: var(--error);
 }
-.alert-danger{
-    background: #fee;
-    color: #c33;
-    border: 1px solid #fcc;
+
+.error {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #ef4444;
 }

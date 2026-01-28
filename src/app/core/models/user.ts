@@ -22,5 +22,8 @@ export interface UserResponse {
     nom: string;
     prenom: string;
     email: string;
-    role: Role;
+    telephone: string;
+    role: string;
+    actif: boolean;
+    dateCreation: string;
 }

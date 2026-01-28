@@ -3,10 +3,12 @@ import { AuthService } from '../../../core/services/auth-service';
 import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { toast } from 'ngx-sonner';
+import { Loading } from '../../../shared/loading/loading';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, Loading, AsyncPipe],
   templateUrl: './register.html',
   styleUrls: ['./register.css'],
 })
@@ -14,6 +16,7 @@ export class Register implements OnInit {
   private  authService = inject(AuthService);
   private  router = inject(Router);
   private  fb = inject(FormBuilder);
+  loading$ = this.authService.loading$;
 
   registerForm!: FormGroup;
   toast=toast;

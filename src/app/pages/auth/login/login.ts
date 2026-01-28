@@ -5,10 +5,11 @@ import { AuthService } from '../../../core/services/auth-service';
 import { Role, UserResponse } from '../../../core/models/user';
 import { toast } from 'ngx-sonner';
 import { AsyncPipe } from '@angular/common';
+import { Loading } from '../../../shared/loading/loading';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, AsyncPipe],
+  imports: [ReactiveFormsModule, RouterLink, AsyncPipe, Loading],
   templateUrl: './login.html',
   styleUrls: ['./login.css'],
 })

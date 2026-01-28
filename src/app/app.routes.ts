@@ -11,6 +11,8 @@ import { DetailCandidature } from './pages/admin/detail-candidature/detail-candi
 import { GestionCandidature } from './pages/admin/gestion-candidature/gestion-candidature';
 import { Home } from './pages/home/home';
 import { MainLayout } from './core/layout/main-layout/main-layout';
+import { Profile } from './pages/profile/profile';
+
 
 export const routes: Routes = [
     { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -31,6 +33,12 @@ export const routes: Routes = [
                     { path: 'dashboard', component: AdminDashboard },
                     { path: 'candidatures', component: GestionCandidature },
                     { path: 'candidatures/:id', component: DetailCandidature }
+                ]
+            },
+            {
+                path: 'profile', canActivate: [authGuard],
+                children: [
+                    { path: '', component: Profile },
                 ]
             },
         ]

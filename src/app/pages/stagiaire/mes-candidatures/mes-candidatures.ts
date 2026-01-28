@@ -15,7 +15,7 @@ import { AsyncPipe } from '@angular/common';
 })
 export class MesCandidatures implements OnInit {
 
-  candidatureService: CandidatureService = inject(CandidatureService);
+  candidatureService = inject(CandidatureService);
   candidatures = signal<Candidature[]>([]);
   searchStatut = signal('TOUS');
   loading$ = this.candidatureService.loading$;

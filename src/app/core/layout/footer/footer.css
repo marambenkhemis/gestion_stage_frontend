@@ -1,11 +1,10 @@
-/* footer.component.css */
 .footer {
   background-color: var(--bg);
   color: var(--text);
   border-top: 1px solid var(--border);
   padding: 30px 20px;
   font-size: 14px;
-  text-align: center; /* center all text */
+  text-align: center; 
 }
 
 .footer-container {
@@ -13,33 +12,10 @@
   margin: auto;
   display: flex;
   flex-direction: column;
-  align-items: center; /* center flex items */
+  align-items: center; 
   gap: 12px;
 }
 
-.footer-links {
-  display: flex;
-  list-style: none;
-  gap: 16px;
-  padding: 0;
-  margin: 0;
-  justify-content: center; /* center links horizontally */
-}
-
-.footer-links a {
-  color: var(--text);
-  text-decoration: none;
-  padding: 6px 10px;
-  border-radius: 6px;
-  transition: all 0.2s ease;
-}
-
-.footer-links a:hover {
-  color: var(--accent);
-  background: rgba(59, 130, 246, 0.08);
-}
-
-/* responsive */
 @media (max-width: 768px) {
   .footer-container {
     flex-direction: column;

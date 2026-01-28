@@ -4,10 +4,12 @@ import { CandidatureService } from '../../../core/services/candidature-service';
 import { Candidature } from '../../../core/models/candidature';
 import { Router, RouterLink } from '@angular/router';
 import { toast } from 'ngx-sonner';
+import { Loading } from '../../../shared/loading/loading';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-nouvelle-candidature',
-  imports: [RouterLink, ReactiveFormsModule],
+  imports: [RouterLink, ReactiveFormsModule, Loading, AsyncPipe],
   templateUrl: './nouvelle-candidature.html',
   styleUrl: './nouvelle-candidature.css',
 })
@@ -16,6 +18,7 @@ export class NouvelleCandidature implements OnInit {
   private  candidatureService = inject(CandidatureService);
   private  router = inject(Router);
   private  fb = inject(FormBuilder);
+  loading$ = this.candidatureService.loading$;
   candidatureForm!: FormGroup;
   niveaux = ['Licence', 'Master 1', 'Master 2', 'Ingénieur', 'Doctorat'];
   domaines = ['Informatique', 'Gestion', 'Marketing', 'Finance', 'Ressources Humaines', 'Autre'];
