@@ -1,59 +1,101 @@
-# InternshipManagementFrontend
+# GestionStage – Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
+## Project Overview
 
-## Development server
+GestionStage is a web application designed to manage internship applications.
 
-To start a local development server, run:
+The frontend is developed using Angular 21 and TypeScript. It provides the structure for user interaction and internship application management.
 
-```bash
-ng serve
+## Technologies Used
+
+- Angular 21
+- TypeScript 5.9
+- HTML5
+- CSS3
+- RxJS
+
+## Main Modules
+
+### Internship Applications
+- Add internship applications.
+- Display internship applications.
+- Manage application information.
+
+### User Interface
+- Angular standalone components.
+- Application routing.
+- Reusable services.
+- TypeScript models for application data.
+
+## Project Structure
+
+```text
+src/
+└── app/
+    ├── components/
+    │   └── candidature/
+    │       ├── candidature-add/
+    │       └── candidature-list/
+    │
+    ├── models/
+    │   ├── candidature.ts
+    │   ├── role.ts
+    │   ├── statut.ts
+    │   └── user.ts
+    │
+    ├── services/
+    │   └── candidature-service.ts
+    │
+    ├── app.config.ts
+    ├── app.routes.ts
+    └── app.ts
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Installation and Execution
 
-## Code scaffolding
+### Prerequisites
+- Node.js
+- npm
+- Angular CLI
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### 1. Clone the repository
 
 ```bash
-ng generate --help
+git clone https://github.com/marambenkhemis/gestion_stage_frontend
 ```
 
-## Building
-
-To build the project run:
+### 2. Navigate to the project
 
 ```bash
-ng build
+cd gestion_stage_frontend
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### 3. Install dependencies
 
 ```bash
-ng test
+npm install
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+### 4. Start the development server
 
 ```bash
-ng e2e
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### 5. Open the application
 
-## Additional Resources
+Navigate to:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+http://localhost:4200
+
+## Backend Connection
+
+The frontend is intended to communicate with the Spring Boot backend through REST APIs.
+
+Backend default address:
+
+http://localhost:8082
+
+## Project
+
+GestionStage – Internship Application Management System
