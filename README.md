@@ -27,29 +27,6 @@ The frontend is developed using Angular 21 and TypeScript. It provides the struc
 - Reusable services.
 - TypeScript models for application data.
 
-## Project Structure
-
-```text
-src/
-└── app/
-    ├── components/
-    │   └── candidature/
-    │       ├── candidature-add/
-    │       └── candidature-list/
-    │
-    ├── models/
-    │   ├── candidature.ts
-    │   ├── role.ts
-    │   ├── statut.ts
-    │   └── user.ts
-    │
-    ├── services/
-    │   └── candidature-service.ts
-    │
-    ├── app.config.ts
-    ├── app.routes.ts
-    └── app.ts
-```
 
 ## Installation and Execution
 
